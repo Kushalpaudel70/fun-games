@@ -4,7 +4,7 @@ rules_version = '2';
 // - Collection gameScores (ID: {uid}_{gameId}):
 //   ownerId: string (required, immutable, 1..128, matches ^[a-zA-Z0-9_-]+$)
 //   playerName: string (required, 1..40, public display name only, no email/PII)
-//   gameId: string (required, immutable, enum of 5 playable flagship games)
+//   gameId: string (required, immutable, enum of 25 playable Fun Games titles)
 //   bestScore: int (required, 0..100000000, non-decreasing on update)
 //   stars: int (required, 0..3, non-decreasing on update)
 //   plays: int (required, 1..1000000, non-decreasing on update)
@@ -12,7 +12,7 @@ rules_version = '2';
 //   updatedAt: timestamp (required, equals request.time)
 // - Collection wave2Votes (ID: {uid}_{gameId}):
 //   ownerId: string (required, immutable, 1..128, matches ^[a-zA-Z0-9_-]+$)
-//   gameId: string (required, immutable, enum of 5 Wave 2 queued games)
+//   gameId: string (required, immutable, enum of 5 upcoming queued games #026-#030)
 //   createdAt: timestamp (required, equals request.time)
 //
 // Access Matrix:
@@ -57,17 +57,37 @@ service cloud.firestore {
         'block-craft',
         'prism-breaker',
         'crown-merge',
-        'four-in-a-row'
+        'four-in-a-row',
+        'memory-safari',
+        'sudoku-zen',
+        'word-hunt',
+        'snake-deluxe',
+        'royal-checkers',
+        'astro-dodger',
+        'turbo-racer',
+        'paddle-pong',
+        'critter-pop',
+        'tower-stacker',
+        'minesweeper-pro',
+        'slide-fifteen',
+        'lights-out',
+        'rhythm-pulse',
+        'speed-math',
+        'tic-tac-toe-pro',
+        'reversi-club',
+        'tripeaks-solitaire',
+        'bubble-pop',
+        'world-flags'
       ];
     }
 
     function isWave2GameId(gameId) {
       return gameId is string && gameId in [
-        'memory-safari',
-        'sudoku-zen',
-        'word-hunt',
-        'snake-deluxe',
-        'royal-checkers'
+        'chess-grandmaster',
+        'ludo-royal',
+        'mahjong-zen',
+        'tangram-studio',
+        'crossword-daily'
       ];
     }
 
@@ -77,17 +97,37 @@ service cloud.firestore {
         request.auth.uid + '_block-craft',
         request.auth.uid + '_prism-breaker',
         request.auth.uid + '_crown-merge',
-        request.auth.uid + '_four-in-a-row'
+        request.auth.uid + '_four-in-a-row',
+        request.auth.uid + '_memory-safari',
+        request.auth.uid + '_sudoku-zen',
+        request.auth.uid + '_word-hunt',
+        request.auth.uid + '_snake-deluxe',
+        request.auth.uid + '_royal-checkers',
+        request.auth.uid + '_astro-dodger',
+        request.auth.uid + '_turbo-racer',
+        request.auth.uid + '_paddle-pong',
+        request.auth.uid + '_critter-pop',
+        request.auth.uid + '_tower-stacker',
+        request.auth.uid + '_minesweeper-pro',
+        request.auth.uid + '_slide-fifteen',
+        request.auth.uid + '_lights-out',
+        request.auth.uid + '_rhythm-pulse',
+        request.auth.uid + '_speed-math',
+        request.auth.uid + '_tic-tac-toe-pro',
+        request.auth.uid + '_reversi-club',
+        request.auth.uid + '_tripeaks-solitaire',
+        request.auth.uid + '_bubble-pop',
+        request.auth.uid + '_world-flags'
       ];
     }
 
     function isCallerWave2VoteId(voteId) {
       return voteId in [
-        request.auth.uid + '_memory-safari',
-        request.auth.uid + '_sudoku-zen',
-        request.auth.uid + '_word-hunt',
-        request.auth.uid + '_snake-deluxe',
-        request.auth.uid + '_royal-checkers'
+        request.auth.uid + '_chess-grandmaster',
+        request.auth.uid + '_ludo-royal',
+        request.auth.uid + '_mahjong-zen',
+        request.auth.uid + '_tangram-studio',
+        request.auth.uid + '_crossword-daily'
       ];
     }
 

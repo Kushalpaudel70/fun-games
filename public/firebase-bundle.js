@@ -20675,14 +20675,34 @@ This typically indicates that your device does not have a healthy Internet conne
     "block-craft",
     "prism-breaker",
     "crown-merge",
-    "four-in-a-row"
-  ]);
-  var ALLOWED_WAVE2_IDS = /* @__PURE__ */ new Set([
+    "four-in-a-row",
     "memory-safari",
     "sudoku-zen",
     "word-hunt",
     "snake-deluxe",
-    "royal-checkers"
+    "royal-checkers",
+    "astro-dodger",
+    "turbo-racer",
+    "paddle-pong",
+    "critter-pop",
+    "tower-stacker",
+    "minesweeper-pro",
+    "slide-fifteen",
+    "lights-out",
+    "rhythm-pulse",
+    "speed-math",
+    "tic-tac-toe-pro",
+    "reversi-club",
+    "tripeaks-solitaire",
+    "bubble-pop",
+    "world-flags"
+  ]);
+  var ALLOWED_WAVE2_IDS = /* @__PURE__ */ new Set([
+    "chess-grandmaster",
+    "ludo-royal",
+    "mahjong-zen",
+    "tangram-studio",
+    "crossword-daily"
   ]);
   function handleFirestoreError(error, operationType, path) {
     const u = auth.currentUser;
@@ -20944,7 +20964,7 @@ This typically indicates that your device does not have a healthy Internet conne
     }
     async function toggleWave2Vote(gameId) {
       if (!VALID_GAME_ID.test(gameId) || !ALLOWED_WAVE2_IDS.has(gameId)) {
-        throw new Error("Invalid Wave 2 gameId");
+        throw new Error("Invalid upcoming gameId");
       }
       let user = auth.currentUser;
       if (!user) {

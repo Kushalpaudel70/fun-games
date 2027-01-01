@@ -1214,3 +1214,362 @@ body {
     display: none;
   }
 }
+
+/* Wave 2–5 Game Components (Memory, Sudoku, Word Hunt, Checkers, Critter, Minesweeper, Lights Out, Rhythm, Quiz, TriPeaks) */
+.fg-mem-wrap,
+.fg-sdk-wrap,
+.fg-tp-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.fg-mem-grid {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+}
+
+.fg-mem-card {
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #2573D9;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 6px;
+  transition: transform 0.12s ease;
+}
+
+.fg-mem-card:active { transform: scale(0.96); }
+.fg-mem-back { font-size: 26px; font-weight: 800; }
+.fg-mem-emoji { font-size: 28px; line-height: 1; }
+.fg-mem-label { font-size: 12px; font-weight: 700; color: #FFFFFF; }
+.fg-mem-matched { opacity: 0.78; outline: 2px solid #FFFFFF; outline-offset: -3px; }
+
+/* Sudoku */
+.fg-sdk-grid {
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  border: 2px solid #2573D9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.fg-sdk-cell {
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  color: #2573D9;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+.fg-sdk-fixed { color: var(--foreground); background: var(--secondary); }
+.fg-sdk-sel { background: #2573D9 !important; color: #FFFFFF !important; }
+.fg-sdk-same { background: rgba(37, 115, 217, 0.16); }
+.fg-sdk-wrong { background: rgba(224, 79, 68, 0.22) !important; color: #E04F44 !important; }
+.fg-sdk-notes { font-size: 10px; font-weight: 600; color: var(--muted-foreground); line-height: 1.1; }
+
+.fg-sdk-pad {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.fg-sdk-num { min-width: 40px; padding: 8px 10px; }
+
+/* Word Hunt */
+.fg-wh-board { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 310px; }
+.fg-wh-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.fg-wh-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: var(--background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+}
+.fg-wh-typed { border-color: #2573D9; }
+.fg-wh-hit { background: #159968 !important; border-color: #159968 !important; color: #FFFFFF !important; }
+.fg-wh-near { background: #E59524 !important; border-color: #E59524 !important; color: #FFFFFF !important; }
+.fg-wh-miss { background: #475569 !important; border-color: #475569 !important; color: #FFFFFF !important; }
+
+.fg-wh-kbd { display: flex; flex-direction: column; gap: 5px; width: 100%; max-width: 460px; }
+.fg-wh-krow { display: flex; justify-content: center; gap: 4px; }
+.fg-wh-key {
+  flex: 1;
+  min-width: 26px;
+  max-width: 40px;
+  height: 40px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0;
+}
+.fg-wh-wide { max-width: 64px; flex: 1.5; }
+
+/* Checkers & Reversi */
+.fg-chk-board,
+.fg-rev-board {
+  width: 100%;
+  max-width: 416px;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  aspect-ratio: 1 / 1;
+}
+
+.fg-chk-cell,
+.fg-rev-cell {
+  border: none;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.fg-chk-light { background: #EADBC8; }
+.fg-chk-dark { background: #6C4D36; }
+.fg-chk-sel { outline: 3px solid #F7C948; outline-offset: -3px; }
+.fg-chk-target { background: #159968; }
+.fg-rev-cell { background: #147A53; border: 1px solid rgba(0, 0, 0, 0.22); }
+
+.fg-chk-disc {
+  width: 84%;
+  height: 84%;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.fg-chk-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+/* Critter Pop */
+.fg-critter-grid {
+  width: 100%;
+  max-width: 340px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fg-critter-hole {
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  border: 2px solid var(--border);
+  background: #3A2C23;
+  color: #A89686;
+  font-size: 38px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s ease;
+}
+
+.fg-critter-up { background: #159968; color: #FFFFFF; transform: translateY(-2px); }
+.fg-critter-gold { background: #E59524; }
+
+/* Minesweeper */
+.fg-msw-board {
+  width: 100%;
+  max-width: 440px;
+  display: grid;
+  gap: 3px;
+  padding: 6px;
+  background: var(--secondary);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.fg-msw-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: #3A4B63;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fg-msw-open { background: var(--card); color: var(--foreground); }
+.fg-msw-mine { background: #E04F44 !important; color: #FFFFFF !important; }
+
+/* Slide 15 & Lights Out */
+.fg-s15-empty { background: transparent !important; }
+
+.fg-lo-board {
+  width: 100%;
+  max-width: 340px;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: #141E2B;
+  border-radius: 14px;
+}
+
+.fg-lo-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  border: 1px solid #2D3B4F;
+  background: #233044;
+  cursor: pointer;
+}
+
+.fg-lo-on {
+  background: #F7C948;
+  border-color: #FFF4C7;
+}
+
+/* Simon Rhythm */
+.fg-rp-grid {
+  width: 100%;
+  max-width: 320px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fg-rp-pad {
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  border: 3px solid transparent;
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  opacity: 0.78;
+  transition: transform 0.1s ease, opacity 0.1s ease;
+}
+
+.fg-rp-lit {
+  opacity: 1;
+  transform: scale(1.04);
+  border-color: #FFFFFF;
+}
+
+/* Quiz / Math / World Flags */
+.fg-quiz-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.fg-math-q { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
+.fg-flag-big { font-size: 64px; line-height: 1.1; }
+.fg-flag-prompt { font-size: 17px; font-weight: 800; }
+
+.fg-quiz-opts {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fg-quiz-btn { padding: 12px; font-size: 14px; white-space: normal; }
+
+/* Tic-Tac-Toe */
+.fg-ttt-board {
+  width: 100%;
+  max-width: 320px;
+  display: grid;
+  gap: 8px;
+}
+
+.fg-ttt-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--background);
+  font-size: 38px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.fg-ttt-win { background: rgba(21, 153, 104, 0.18); border-color: #159968; }
+
+/* TriPeaks Solitaire */
+.fg-tp-tab {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fg-tp-dock {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.fg-tp-card {
+  min-height: 66px;
+  min-width: 52px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.fg-tp-open { background: #FFFFFF; }
+.fg-tp-closed { background: #2573D9; color: #FFFFFF; border-color: #1B4E9B; }
+.fg-tp-playable { border-color: #159968; transform: translateY(-2px); }
+.fg-tp-waste { min-width: 84px; cursor: default; }
+.fg-tp-empty { min-height: 66px; }

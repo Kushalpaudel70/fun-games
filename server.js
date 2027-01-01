@@ -14,6 +14,10 @@ const ALLOWED_FILES = new Map([
   ['/styles.css', 'styles.css'],
   ['/src/engine.js', 'src/engine.js'],
   ['/src/games.js', 'src/games.js'],
+  ['/src/games-wave2.js', 'src/games-wave2.js'],
+  ['/src/games-wave3.js', 'src/games-wave3.js'],
+  ['/src/games-wave4.js', 'src/games-wave4.js'],
+  ['/src/games-wave5.js', 'src/games-wave5.js'],
   ['/src/portal.js', 'src/portal.js'],
   ['/public/firebase-bundle.js', 'public/firebase-bundle.js'],
 ]);

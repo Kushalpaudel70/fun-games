@@ -39,13 +39,33 @@ const ALLOWED_PLAYABLE_IDS = new Set([
   'prism-breaker',
   'crown-merge',
   'four-in-a-row',
-]);
-const ALLOWED_WAVE2_IDS = new Set([
   'memory-safari',
   'sudoku-zen',
   'word-hunt',
   'snake-deluxe',
   'royal-checkers',
+  'astro-dodger',
+  'turbo-racer',
+  'paddle-pong',
+  'critter-pop',
+  'tower-stacker',
+  'minesweeper-pro',
+  'slide-fifteen',
+  'lights-out',
+  'rhythm-pulse',
+  'speed-math',
+  'tic-tac-toe-pro',
+  'reversi-club',
+  'tripeaks-solitaire',
+  'bubble-pop',
+  'world-flags',
+]);
+const ALLOWED_WAVE2_IDS = new Set([
+  'chess-grandmaster',
+  'ludo-royal',
+  'mahjong-zen',
+  'tangram-studio',
+  'crossword-daily',
 ]);
 
 export function handleFirestoreError(error, operationType, path) {
@@ -324,7 +344,7 @@ export function createCloudBridge(callbacks) {
 
   async function toggleWave2Vote(gameId) {
     if (!VALID_GAME_ID.test(gameId) || !ALLOWED_WAVE2_IDS.has(gameId)) {
-      throw new Error('Invalid Wave 2 gameId');
+      throw new Error('Invalid upcoming gameId');
     }
     let user = auth.currentUser;
     if (!user) {
