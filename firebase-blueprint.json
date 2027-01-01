@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "GameScore": {
+      "title": "Game Score",
+      "description": "Personal best score, stars earned, and play count for a signed-in player on one Fun Games title.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player who owns this score record.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "playerName": {
+          "type": "string",
+          "description": "Public display name shown on leaderboards (never an email address).",
+          "maxLength": 40
+        },
+        "gameId": {
+          "type": "string",
+          "description": "Registered game identifier.",
+          "maxLength": 40,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Highest verified score achieved in this game."
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Highest star rating earned (0 to 3)."
+        },
+        "plays": {
+          "type": "integer",
+          "description": "Total completed or saved rounds for this game."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Whether this score is shared on the signed-in community leaderboard."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Server timestamp of the latest update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "playerName",
+        "gameId",
+        "bestScore",
+        "stars",
+        "plays",
+        "isPublic",
+        "updatedAt"
+      ]
+    },
+    "Wave2Vote": {
+      "title": "Wave 2 Priority Vote",
+      "description": "A signed-in player's vote for which upcoming Fun Games title to release next.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the voter.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "gameId": {
+          "type": "string",
+          "description": "Queued game identifier being voted for.",
+          "maxLength": 40,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Server timestamp when the vote was cast."
+        }
+      },
+      "required": [
+        "ownerId",
+        "gameId",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/gameScores/{scoreId}": {
+      "schema": "GameScore",
+      "description": "Top-level collection of player best scores and stars per game (doc ID: {uid}_{gameId})."
+    },
+    "/wave2Votes/{voteId}": {
+      "schema": "Wave2Vote",
+      "description": "Top-level collection of player votes for upcoming Wave 2 games (doc ID: {uid}_{gameId})."
+    }
+  }
+}

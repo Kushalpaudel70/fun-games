@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fun Games — Free Online All-Ages Game Portal</title>
+  <meta name="description" content="Play Fun Games free online with zero ads or paywalls. Engineered for ages 4–99 with 5 flagship games live now, Google Sign-In cloud scores, and a modular engine ready for 1,000+ games." />
+  <style>
+    :root {
+      --background: #F4F6FA;
+      --card: #FFFFFF;
+      --border: #D9E0EB;
+      --card-border: #E6EBF3;
+      --foreground: #141B26;
+      --muted-foreground: #526074;
+      --secondary: #EDF1F7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #10151C;
+        --card: #18202B;
+        --border: #2B3646;
+        --card-border: #232D3B;
+        --foreground: #F2F5FA;
+        --muted-foreground: #A0AEC0;
+        --secondary: #222C3A;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="fun-games-root"></div>
+  <script src="./public/firebase-bundle.js"></script>
+  <script src="./src/engine.js"></script>
+  <script src="./src/games.js"></script>
+  <script src="./src/portal.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      window.__funGames = window.FunGamesPortal.createPortal(document.getElementById('fun-games-root'));
+    });
+  </script>
+</body>
+</html>

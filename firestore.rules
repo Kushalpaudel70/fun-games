@@ -1,0 +1,174 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - Collection gameScores (ID: {uid}_{gameId}):
+//   ownerId: string (required, immutable, 1..128, matches ^[a-zA-Z0-9_-]+$)
+//   playerName: string (required, 1..40, public display name only, no email/PII)
+//   gameId: string (required, immutable, enum of 5 playable flagship games)
+//   bestScore: int (required, 0..100000000, non-decreasing on update)
+//   stars: int (required, 0..3, non-decreasing on update)
+//   plays: int (required, 1..1000000, non-decreasing on update)
+//   isPublic: bool (required, controls community leaderboard visibility)
+//   updatedAt: timestamp (required, equals request.time)
+// - Collection wave2Votes (ID: {uid}_{gameId}):
+//   ownerId: string (required, immutable, 1..128, matches ^[a-zA-Z0-9_-]+$)
+//   gameId: string (required, immutable, enum of 5 Wave 2 queued games)
+//   createdAt: timestamp (required, equals request.time)
+//
+// Access Matrix:
+// - Collection gameScores:
+//   get: signed-in caller reading own deterministic non-existent doc (resource == null && caller scoreId) OR existing doc where isPublic == true or ownerId == request.auth.uid
+//   list: any signed-in user when resource.data.isPublic == true OR resource.data.ownerId == request.auth.uid
+//   create: signed-in owner (ownerId == request.auth.uid, scoreId == uid + '_' + gameId, valid schema)
+//   update: signed-in owner (ownerId & gameId immutable, score/stars/plays monotonic, valid schema)
+//   delete: signed-in owner (resource.data.ownerId == request.auth.uid)
+// - Collection wave2Votes:
+//   get: signed-in caller reading own deterministic non-existent doc (resource == null && caller voteId) OR existing doc where ownerId == request.auth.uid
+//   list: signed-in owner only (resource.data.ownerId == request.auth.uid)
+//   create: signed-in owner (ownerId == request.auth.uid, voteId == uid + '_' + gameId, valid schema)
+//   update: denied (votes are create/delete toggle only)
+//   delete: signed-in owner (resource.data.ownerId == request.auth.uid)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidUid(uid) {
+      return uid is string && uid.size() >= 1 && uid.size() <= 128 && uid.matches("^[a-zA-Z0-9_-]+$");
+    }
+
+    function isPlayableGameId(gameId) {
+      return gameId is string && gameId in [
+        'sky-glider',
+        'block-craft',
+        'prism-breaker',
+        'crown-merge',
+        'four-in-a-row'
+      ];
+    }
+
+    function isWave2GameId(gameId) {
+      return gameId is string && gameId in [
+        'memory-safari',
+        'sudoku-zen',
+        'word-hunt',
+        'snake-deluxe',
+        'royal-checkers'
+      ];
+    }
+
+    function isCallerPlayableScoreId(scoreId) {
+      return scoreId in [
+        request.auth.uid + '_sky-glider',
+        request.auth.uid + '_block-craft',
+        request.auth.uid + '_prism-breaker',
+        request.auth.uid + '_crown-merge',
+        request.auth.uid + '_four-in-a-row'
+      ];
+    }
+
+    function isCallerWave2VoteId(voteId) {
+      return voteId in [
+        request.auth.uid + '_memory-safari',
+        request.auth.uid + '_sudoku-zen',
+        request.auth.uid + '_word-hunt',
+        request.auth.uid + '_snake-deluxe',
+        request.auth.uid + '_royal-checkers'
+      ];
+    }
+
+    function isValidGameScore(data) {
+      return hasRequiredFields(data, ['ownerId', 'playerName', 'gameId', 'bestScore', 'stars', 'plays', 'isPublic', 'updatedAt'])
+        && hasOnlyAllowedFields(data, ['ownerId', 'playerName', 'gameId', 'bestScore', 'stars', 'plays', 'isPublic', 'updatedAt'])
+        && isValidUid(data.ownerId)
+        && data.playerName is string
+        && data.playerName.size() >= 1
+        && data.playerName.size() <= 40
+        && isPlayableGameId(data.gameId)
+        && data.bestScore is int
+        && data.bestScore >= 0
+        && data.bestScore <= 100000000
+        && data.stars is int
+        && data.stars >= 0
+        && data.stars <= 3
+        && data.plays is int
+        && data.plays >= 1
+        && data.plays <= 1000000
+        && data.isPublic is bool
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidWave2Vote(data) {
+      return hasRequiredFields(data, ['ownerId', 'gameId', 'createdAt'])
+        && hasOnlyAllowedFields(data, ['ownerId', 'gameId', 'createdAt'])
+        && isValidUid(data.ownerId)
+        && isWave2GameId(data.gameId)
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    match /gameScores/{scoreId} {
+      allow get: if isAuthenticated()
+        && (
+          (resource == null && isCallerPlayableScoreId(scoreId))
+          || (resource != null && (resource.data.isPublic == true || resource.data.ownerId == request.auth.uid))
+        );
+
+      allow list: if isAuthenticated()
+        && (resource.data.isPublic == true || resource.data.ownerId == request.auth.uid);
+
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidGameScore(request.resource.data)
+        && scoreId == request.auth.uid + '_' + request.resource.data.gameId;
+
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && areImmutableFieldsUnchanged(['ownerId', 'gameId'])
+        && isValidGameScore(request.resource.data)
+        && scoreId == request.auth.uid + '_' + request.resource.data.gameId
+        && request.resource.data.bestScore >= resource.data.bestScore
+        && request.resource.data.stars >= resource.data.stars
+        && request.resource.data.plays >= resource.data.plays;
+
+      allow delete: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /wave2Votes/{voteId} {
+      allow get: if isAuthenticated()
+        && (
+          (resource == null && isCallerWave2VoteId(voteId))
+          || (resource != null && resource.data.ownerId == request.auth.uid)
+        );
+
+      allow list: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidWave2Vote(request.resource.data)
+        && voteId == request.auth.uid + '_' + request.resource.data.gameId;
+
+      allow update: if false;
+
+      allow delete: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+    }
+  }
+}

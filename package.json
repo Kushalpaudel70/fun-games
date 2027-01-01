@@ -1,0 +1,19 @@
+{
+  "name": "fun-games",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fun Games — All-ages free online game portal with cloud progress and global leaderboards.",
+  "scripts": {
+    "build": "esbuild src/firebase-client.js --bundle --format=iife --global-name=FunGamesFirebase --outfile=public/firebase-bundle.js",
+    "start": "node server.js",
+    "test": "node tests/verify_games.mjs",
+    "lint:rules": "npx eslint firestore.rules"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "0.0.2",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.0.0",
+    "firebase": "^11.10.0"
+  }
+}
