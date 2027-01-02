@@ -39,3 +39,10 @@ npm run build
 npm test
 npm start
 ```
+
+---
+
+## Privacy & Lawful Use Note
+- Fun Games runs game logic locally in your browser with zero ads and zero third-party ad trackers.
+- Guest scores are saved in browser `localStorage`. Cloud sync / global leaderboard storage is optional and applies only if you choose to sign in.
+- Created by **[Kushal Paudel](https://github.com/Kushalpaudel70)** · Licensed under the **MIT License** ([`LICENSE`](./LICENSE)).
